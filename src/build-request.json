@@ -1,0 +1,163 @@
+{
+  "kind": "build_request",
+  "title": "Any Driving Agency — driver directory with license details and vacancy filling",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the app shell for an application named \"Any Driving Agency\" with a simple navigation that includes: Drivers, Vacancies, and Match/Fill Vacancy sections, using English for all user-facing text.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "A app named any driving agency where all four wheeler and truck driver are listed with there driving license to fill vacancy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header shows the name \"Any Driving Agency\".",
+        "Users can navigate to Drivers and Vacancies views without errors.",
+        "All labels and messages are in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend data models and APIs to create, update, list, and view driver profiles for both four-wheeler and truck drivers, including driving license details.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "where all four wheeler and truck driver are listed with there driving license"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A driver profile includes at minimum: full name, driver type (Four-wheeler or Truck), driving license number, license expiry date, and an optional notes field.",
+        "Backend exposes methods to: create driver, update driver, list drivers, and get driver by id.",
+        "Driver list returns both four-wheeler and truck drivers and supports filtering by driver type."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build the Drivers UI: a directory list with search and filters (driver type) and a driver detail view that clearly displays driving license information.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "driver are listed with there driving license"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can view a list of drivers and filter by Four-wheeler vs Truck.",
+        "Users can search drivers by name and/or license number.",
+        "Selecting a driver opens a detail view showing the license number and expiry date."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend data models and APIs for job vacancies that need drivers, so the agency can fill vacancies using the driver list.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "to fill vacancy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A vacancy includes at minimum: title, required driver type (Four-wheeler or Truck), location (free text), and status (Open/Closed).",
+        "Backend exposes methods to: create vacancy, update vacancy, list vacancies, and get vacancy by id.",
+        "Vacancy list can be filtered by status (Open/Closed) and required driver type."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build the Vacancies UI: list vacancies, view vacancy details, and provide a \"Find Matching Drivers\" action that shows drivers of the required type.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "to fill vacancy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create and view vacancies from the UI.",
+        "Each vacancy detail page includes a button/section to show matching drivers (same required driver type).",
+        "Matching drivers list is clickable and opens the driver detail view."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a lightweight \"assignment\" workflow to record that a specific driver has been selected for a specific vacancy (filled), and reflect it in both vacancy and driver views.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "to fill vacancy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "From a vacancy, a user can select a driver and mark the vacancy as filled/closed.",
+        "The vacancy detail shows the selected driver once filled.",
+        "Closed vacancies appear as Closed in the vacancy list."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a coherent visual theme and layout for the app (distinct style, colors, typography, spacing) appropriate for a driving agency dashboard; avoid blue/purple as primary colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app uses a consistent theme across Drivers and Vacancies pages.",
+        "Primary styling is not blue/purple (e.g., use slate/charcoal with safety-orange accents).",
+        "Pages are responsive and usable on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate and include static branding images as frontend public assets and use them in the UI (header/login-free landing area).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The generated images exist under frontend/public/assets/generated.",
+        "The logo is displayed in the app header.",
+        "The hero/banner image is displayed on the main landing/overview section."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not modify any files under frontend/src/components/ui or other immutablePaths listed in SYSTEM_CONTEXT; compose them instead.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "No third-party authentication providers (only Internet Identity if authentication is later added).",
+    "No external database integrations.",
+    "No real-time chat or WebSocket-based features.",
+    "No GPS/maps/geolocation features."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal logo mark with a steering wheel + truck silhouette, flat vector style, charcoal and safety-orange palette (any-driving-agency-logo.dim_512x512.png)",
+      "Wide dashboard hero banner with subtle road texture and vehicle silhouettes, flat/gradient style, charcoal background with orange highlights (any-driving-agency-hero.dim_1600x600.png)"
+    ],
+    "edits": []
+  }
+}

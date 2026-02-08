@@ -1,0 +1,133 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-app-shell-for-an-application-named-any-driving-agency-with-a-simple-navigation-that-includes-drivers-vacancies-and-match-fill-vacancy-sections-using-english-for-all-user-facing-text",
+      "featureTitle": "Create the app shell for an application named \"Any Driving Agency\" with a simple navigation that includes: Drivers, Vacancies, and Match/Fill Vacancy sections, using English for all user-facing text.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/views/DriversView.tsx",
+        "frontend/src/views/MatchFillView.tsx",
+        "frontend/src/views/VacanciesView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-drivers-ui-a-directory-list-with-search-and-filters-driver-type-and-a-driver-detail-view-that-clearly-displays-driving-license-information",
+      "featureTitle": "Build the Drivers UI: a directory list with search and filters (driver type) and a driver detail view that clearly displays driving license information.",
+      "files": [
+        "frontend/src/components/drivers/DriverDetail.tsx",
+        "frontend/src/components/drivers/DriversList.tsx",
+        "frontend/src/hooks/useDrivers.ts",
+        "frontend/src/views/DriversView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-vacancies-ui-list-vacancies-view-vacancy-details-and-provide-a-find-matching-drivers-action-that-shows-drivers-of-the-required-type",
+      "featureTitle": "Build the Vacancies UI: list vacancies, view vacancy details, and provide a \"Find Matching Drivers\" action that shows drivers of the required type.",
+      "files": [
+        "frontend/src/components/vacancies/VacanciesList.tsx",
+        "frontend/src/components/vacancies/VacancyCreateForm.tsx",
+        "frontend/src/components/vacancies/VacancyDetail.tsx",
+        "frontend/src/hooks/useVacancies.ts",
+        "frontend/src/views/VacanciesView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-lightweight-assignment-workflow-to-record-that-a-specific-driver-has-been-selected-for-a-specific-vacancy-filled-and-reflect-it-in-both-vacancy-and-driver-views",
+      "featureTitle": "Add a lightweight \"assignment\" workflow to record that a specific driver has been selected for a specific vacancy (filled), and reflect it in both vacancy and driver views.",
+      "files": [
+        "frontend/src/components/drivers/DriverDetail.tsx",
+        "frontend/src/components/drivers/DriversList.tsx",
+        "frontend/src/components/vacancies/VacanciesList.tsx",
+        "frontend/src/components/vacancies/VacancyDetail.tsx",
+        "frontend/src/hooks/useAssignments.ts",
+        "frontend/src/views/MatchFillView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-visual-theme-and-layout-for-the-app-distinct-style-colors-typography-spacing-appropriate-for-a-driving-agency-dashboard-avoid-blue-purple-as-primary-colors",
+      "featureTitle": "Apply a coherent visual theme and layout for the app (distinct style, colors, typography, spacing) appropriate for a driving agency dashboard; avoid blue/purple as primary colors.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-static-branding-images-as-frontend-public-assets-and-use-them-in-the-ui-header-login-free-landing-area",
+      "featureTitle": "Generate and include static branding images as frontend public assets and use them in the UI (header/login-free landing area).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BrandHeader.tsx",
+        "frontend/src/components/HeroBanner.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

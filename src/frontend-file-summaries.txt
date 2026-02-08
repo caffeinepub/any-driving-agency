@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component with tab-based navigation between Drivers, Vacancies, and Match & Fill views, includes header, hero banner, and footer.",
+  "frontend/src/components/BrandHeader.tsx": "Header component displaying the agency logo and name with tagline.",
+  "frontend/src/components/HeroBanner.tsx": "Hero banner component with background image and introductory text about the platform.",
+  "frontend/src/views/DriversView.tsx": "Drivers view with list/detail layout and dialog for adding new drivers.",
+  "frontend/src/views/VacanciesView.tsx": "Vacancies view with list/detail layout and dialog for posting new vacancies.",
+  "frontend/src/views/MatchFillView.tsx": "Match and fill workflow view for selecting open vacancies and assigning matching drivers.",
+  "frontend/src/hooks/useDrivers.ts": "React Query hooks for fetching, creating, and updating driver data from the backend.",
+  "frontend/src/hooks/useVacancies.ts": "React Query hooks for fetching, creating, and updating vacancy data from the backend.",
+  "frontend/src/hooks/useAssignments.ts": "React Query mutation hook for assigning drivers to vacancies with cache invalidation.",
+  "frontend/src/components/drivers/DriversList.tsx": "Searchable and filterable list of drivers with assignment status indicators.",
+  "frontend/src/components/drivers/DriverDetail.tsx": "Detailed driver profile view showing license information, experience, and assignment status.",
+  "frontend/src/components/drivers/DriverCreateForm.tsx": "Form component for adding new drivers with validation and error handling.",
+  "frontend/src/components/vacancies/VacanciesList.tsx": "Searchable and filterable list of vacancies with open/closed status badges.",
+  "frontend/src/components/vacancies/VacancyDetail.tsx": "Detailed vacancy view with matching drivers section and assignment functionality.",
+  "frontend/src/components/vacancies/VacancyCreateForm.tsx": "Form component for posting new vacancies with validation and error handling.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using charcoal/slate base and safety-orange accents for light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom color tokens, Inter font family, and extended theme settings."
+}

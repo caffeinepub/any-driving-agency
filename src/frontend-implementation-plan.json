@@ -1,0 +1,228 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Any Driving Agency — driver directory, vacancies, and matching (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create the app shell with header branding and simple navigation for Drivers, Vacancies, and Match/Fill Vacancy (English-only UI).",
+      "acceptanceCriteria": [
+        "The header shows the name \"Any Driving Agency\".",
+        "Users can navigate to Drivers and Vacancies views without errors.",
+        "All labels and messages are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell layout with a header (app name + logo slot), primary navigation tabs/links for Drivers, Vacancies, and Match/Fill Vacancy, and a main content area that renders the selected view. Use the core-infrastructure baseline React entry behavior already wired in main.tsx. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/views/DriversView.tsx",
+          "operation": "create",
+          "description": "Create a Drivers view entry component to be rendered by the app shell navigation. Ensure all user-facing text is English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/views/VacanciesView.tsx",
+          "operation": "create",
+          "description": "Create a Vacancies view entry component to be rendered by the app shell navigation. Ensure all user-facing text is English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/views/MatchFillView.tsx",
+          "operation": "create",
+          "description": "Create a Match/Fill Vacancy view entry component to be rendered by the app shell navigation, focused on selecting an open vacancy and finding/assigning matching drivers. Ensure all user-facing text is English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Confirm the document title remains \"Any Driving Agency\" and the HTML lang stays English; adjust only if needed to keep English-only presentation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build Drivers UI: searchable/filterable directory and a driver detail view displaying driving license information clearly.",
+      "acceptanceCriteria": [
+        "Users can view a list of drivers and filter by Four-wheeler vs Truck.",
+        "Users can search drivers by name and/or license number.",
+        "Selecting a driver opens a detail view showing the license number and expiry date."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Align frontend typings with the BuildRequest driver fields needed for the UI (e.g., driver type, license number, license expiry date, optional notes) while remaining compatible with backend integration updates. This enables rendering license information in list/detail views."
+        },
+        {
+          "path": "frontend/src/services/backendClient.ts",
+          "operation": "create",
+          "description": "Create a small typed frontend client wrapper around the generated backend interface (list/get drivers, list/get vacancies, assign) suitable for React Query usage. Prefer composing existing core-infrastructure backend connection configuration if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useDrivers.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing drivers and fetching a driver by id, plus local filtering helpers for search (name/license number) and driver-type filter (Four-wheeler/Truck). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/drivers/DriversList.tsx",
+          "operation": "create",
+          "description": "Implement the driver directory list UI with search input and driver-type filter controls, backed by the drivers query hook. Selecting a driver should open the driver detail view. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/drivers/DriverDetail.tsx",
+          "operation": "create",
+          "description": "Implement a driver detail panel/view that clearly displays license information (license number + expiry date) and other profile fields. Include a visible indicator for assignment state once available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/views/DriversView.tsx",
+          "operation": "modify",
+          "description": "Wire DriversList and DriverDetail into the Drivers view (e.g., list + detail layout), ensuring the selection state is handled and no orphan components exist. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Vacancies UI: list and detail pages, creation UI, and a 'Find Matching Drivers' action that shows drivers of the required type and links to driver details.",
+      "acceptanceCriteria": [
+        "Users can create and view vacancies from the UI.",
+        "Each vacancy detail page includes a button/section to show matching drivers (same required driver type).",
+        "Matching drivers list is clickable and opens the driver detail view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Align frontend typings with the BuildRequest vacancy fields (title/position, required driver type, location, status Open/Closed, assigned driver reference) to support list/detail/create UI and filtering."
+        },
+        {
+          "path": "frontend/src/hooks/useVacancies.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing vacancies, fetching vacancy by id, and creating/updating vacancies. Include client-side filtering helpers for status (Open/Closed) and required driver type. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/vacancies/VacanciesList.tsx",
+          "operation": "create",
+          "description": "Implement vacancies list UI with filters (status and required driver type) and a clear indicator of Open vs Closed. Selecting a vacancy should open the vacancy detail view. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/vacancies/VacancyCreateForm.tsx",
+          "operation": "create",
+          "description": "Implement a vacancy creation form (title/position, required driver type, location, status default Open) that submits to the backend via the vacancies hooks and refreshes the list on success. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/vacancies/VacancyDetail.tsx",
+          "operation": "create",
+          "description": "Implement vacancy detail UI with a 'Find Matching Drivers' action/section that shows drivers matching the vacancy required driver type, with each driver entry clickable to open driver details. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/views/VacanciesView.tsx",
+          "operation": "modify",
+          "description": "Wire VacanciesList, VacancyCreateForm, and VacancyDetail into the Vacancies view with appropriate state handling for selection and refresh. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add a lightweight assignment workflow to select a driver for a vacancy, mark it filled/closed, and reflect the assignment in vacancy and driver UIs.",
+      "acceptanceCriteria": [
+        "From a vacancy, a user can select a driver and mark the vacancy as filled/closed.",
+        "The vacancy detail shows the selected driver once filled.",
+        "Closed vacancies appear as Closed in the vacancy list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAssignments.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for assigning a driver to a vacancy (using the backend assign capability) and for updating cached vacancy/driver lists after assignment so UI reflects filled/closed state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/vacancies/VacancyDetail.tsx",
+          "operation": "modify",
+          "description": "Enhance vacancy detail to allow selecting a matching driver and executing the assignment action; once assigned, display the chosen driver and show the vacancy as filled/closed with the action disabled. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/vacancies/VacanciesList.tsx",
+          "operation": "modify",
+          "description": "Update vacancy list rendering to reflect closed/filled vacancies clearly (e.g., status badge) and ensure closed vacancies remain visible and filterable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/drivers/DriverDetail.tsx",
+          "operation": "modify",
+          "description": "Reflect assignment status in the driver detail UI (e.g., show whether the driver is assigned, and if available from vacancy data, show assigned vacancy summary). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/drivers/DriversList.tsx",
+          "operation": "modify",
+          "description": "Add a lightweight assigned indicator in the drivers list rows so users can see which drivers are already assigned. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/views/MatchFillView.tsx",
+          "operation": "modify",
+          "description": "Implement the Match/Fill workflow view: pick an open vacancy, show matching drivers, and perform assignment from this dedicated section, reusing the shared hooks/components to avoid duplication. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a coherent, responsive dashboard theme (non-blue/purple primary) appropriate for a driving agency.",
+      "acceptanceCriteria": [
+        "The app uses a consistent theme across Drivers and Vacancies pages.",
+        "Primary styling is not blue/purple (e.g., use slate/charcoal with safety-orange accents).",
+        "Pages are responsive and usable on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind layers/variables for a charcoal/slate base with safety-orange accents (avoid blue/purple as primary). Define consistent typography, spacing, and responsive layout helpers used by the app shell and views."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme tokens (via CSS variable usage and/or extended palette configuration) to support a charcoal + safety-orange brand direction and consistent component styling across the dashboard."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the global theme/layout patterns to the app shell (responsive header/nav/content layout) so Drivers/Vacancies/Match-Fill share a consistent dashboard look. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Include generated static branding images as public assets and use them in the UI (header logo + hero/banner in a landing/overview area).",
+      "acceptanceCriteria": [
+        "The generated images exist under frontend/public/assets/generated.",
+        "The logo is displayed in the app header.",
+        "The hero/banner image is displayed on the main landing/overview section."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/any-driving-agency-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at frontend/public/assets/generated/any-driving-agency-logo.dim_512x512.png so it can be referenced by the header UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/any-driving-agency-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero/banner asset at frontend/public/assets/generated/any-driving-agency-hero.dim_1600x600.png so it can be referenced by the landing/overview section UI."
+        },
+        {
+          "path": "frontend/src/components/BrandHeader.tsx",
+          "operation": "create",
+          "description": "Create a header component that renders the app name and displays the logo from frontend/public/assets/generated/any-driving-agency-logo.dim_512x512.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/HeroBanner.tsx",
+          "operation": "create",
+          "description": "Create a hero/overview banner component that displays the hero image from frontend/public/assets/generated/any-driving-agency-hero.dim_1600x600.png and a short English overview of what the dashboard does. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire BrandHeader into the app shell header and render HeroBanner in the main landing/overview area (e.g., at the top of the default view) so branding is visible without login. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-04T19:02:39.731Z",
+  "summary": "Core app shell with tab navigation, basic Drivers/Vacancies/Match&Fill UI, and a single Motoko backend actor were added. However, several required data fields and filtering/search behaviors specified in the BuildRequest are not implemented (license number/expiry/notes; vacancy location/status; backend filtering). Some extra, unrequested functionality was introduced (experience-based matching and Internet Identity scaffolding).",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Driver profiles must include at minimum: full name, driver type (Four-wheeler or Truck), driving license number, license expiry date, and optional notes; and backend must expose create/update/list/get with driver-type filtering.",
+      "reason": "Backend Driver model contains name, licenseType, experience, assigned; it does not include driving license number, license expiry date, or notes. listDrivers() also has no filter parameter.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Drivers UI must support searching drivers by name and/or license number, and driver detail must display license number and expiry date.",
+      "reason": "DriversList searches by name or licenseType (not license number). DriverDetail shows license type and experience/assignment, but no license number or expiry date fields exist/displayed.",
+      "evidence": [
+        "frontend/src/components/drivers/DriversList.tsx",
+        "frontend/src/components/drivers/DriverDetail.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Vacancy model must include at minimum: title, required driver type, location (free text), and status (Open/Closed); backend must expose create/update/list/get with filtering by status and required driver type.",
+      "reason": "Backend Vacancy model uses position, licenseRequired, experienceRequired, assignedDriverId; it does not include location or explicit status, and listVacancies() has no filter parameters.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Vacancy detail must provide a 'Find Matching Drivers' action that shows drivers of the required type; matching drivers list is clickable and opens the driver detail view.",
+      "reason": "VacancyDetail includes showMatching state and computes matchingDrivers, but the truncated diff does not provide evidence that the matching drivers list is rendered as clickable items that open the driver detail view.",
+      "evidence": [
+        "frontend/src/components/vacancies/VacancyDetail.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Generated branding images must exist under frontend/public/assets/generated and be used in the UI.",
+      "reason": "UI references the logo and hero image paths, but the diff summary does not show the actual image files being added under frontend/public/assets/generated (omitted files are noted, so existence cannot be confirmed from provided evidence).",
+      "evidence": [
+        "frontend/src/components/BrandHeader.tsx",
+        "frontend/src/components/HeroBanner.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Experience-based driver and vacancy fields and matching (experience / experienceRequired) instead of the specified license number/expiry and vacancy location/status.",
+      "reason": "BuildRequest does not ask for experience fields; it specifies driving license details (number + expiry) and vacancy fields (title, location, status). The diff adds experience-centric models and UI.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/drivers/DriverCreateForm.tsx",
+        "frontend/src/components/vacancies/VacancyCreateForm.tsx",
+        "frontend/src/components/vacancies/VacancyDetail.tsx"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication scaffolding/hooks included and used to create actors.",
+      "reason": "Authentication was not requested as part of the requirements (only noted as a constraint for future auth: no third-party providers). The diff adds full Internet Identity provider/hook usage.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Footer includes a heart symbol and a link attribution to caffeine.ai.",
+      "reason": "Not requested in the BuildRequest; additionally introduces non-text symbolography in user-facing UI.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BrandHeader.tsx",
+    "frontend/src/components/HeroBanner.tsx",
+    "frontend/src/components/drivers/DriverCreateForm.tsx",
+    "frontend/src/components/drivers/DriverDetail.tsx",
+    "frontend/src/components/drivers/DriversList.tsx",
+    "frontend/src/components/vacancies/VacanciesList.tsx",
+    "frontend/src/components/vacancies/VacancyCreateForm.tsx",
+    "frontend/src/components/vacancies/VacancyDetail.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAssignments.ts",
+    "frontend/src/hooks/useDrivers.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useVacancies.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/views/DriversView.tsx",
+    "frontend/src/views/MatchFillView.tsx",
+    "frontend/src/views/VacanciesView.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
